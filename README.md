@@ -17,6 +17,8 @@ Bu eklenti bağımsız bir çalışmadır. Adalet Bakanlığı veya UYAP ile bir
 
 Dosya listesinden bir `.udf` belgesine tıklamanız yeterlidir. Belge, pencerenin genişliğine sığdırılmış olarak açılır.
 
+**UDF Belgeleri** panelini klavyeden açmak için Mac'te `Cmd+Option+U`, Windows ve Linux'ta `Ctrl+Alt+U` tuşlarına basın. Ok tuşlarıyla belgeler arasında gezinip `Enter` ile açabilirsiniz. Kısayolu VS Code'un klavye kısayolları ekranından değiştirebilirsiniz.
+
 Yakınlaştırmak veya uzaklaştırmak için:
 
 - Dokunmatik yüzeyde iki parmağınızı açıp kapatın.

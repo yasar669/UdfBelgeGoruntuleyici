@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 1.2.0
+
+- **UDF Belgeleri** panelini açan klavye kısayolu eklendi: Mac'te `Cmd+Option+U`, Windows ve Linux'ta `Ctrl+Alt+U`.
+
 ## 1.1.0
 
 - Sol şeride, klasördeki bütün UDF belgelerini klasörlerine göre listeleyen bir panel eklendi.
