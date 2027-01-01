@@ -1,0 +1,40 @@
+{
+  "name": "udf-belge-goruntuleyici",
+  "displayName": "UDF Belge Görüntüleyici",
+  "description": "UYAP'tan indirilen .udf belgelerini VS Code içinde sayfa düzeniyle açar ve dosya listesinde UDF simgesiyle gösterir. Resmî bir UYAP ürünü değildir.",
+  "version": "1.0.0",
+  "publisher": "yasar669",
+  "license": "MIT",
+  "icon": "Medya/Simge.png",
+  "repository": { "type": "git", "url": "https://github.com/yasar669/UdfBelgeGoruntuleyici.git" },
+  "bugs": { "url": "https://github.com/yasar669/UdfBelgeGoruntuleyici/issues" },
+  "homepage": "https://github.com/yasar669/UdfBelgeGoruntuleyici#readme",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Visualization", "Other"],
+  "keywords": ["udf", "uyap", "hukuk", "belge", "dilekçe", "görüntüleyici"],
+  "main": "./Kaynak/Eklenti.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "udf-belge",
+        "aliases": ["UDF Belgesi"],
+        "extensions": [".udf"],
+        "icon": { "light": "./Medya/UdfBelgesi.png", "dark": "./Medya/UdfBelgesi.png" }
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "udfBelge.goruntuleyici",
+        "displayName": "UDF Belge Görüntüleyici",
+        "selector": [{ "filenamePattern": "*.udf" }],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": { "test": "node --test Test/UdfTest.js" }
+}

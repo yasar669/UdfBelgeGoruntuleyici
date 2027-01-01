@@ -1,0 +1,7 @@
+Test/**
+.git/**
+.gitignore
+.vscodeignore
+*.vsix
+**/.DS_Store
+**/*.udf
