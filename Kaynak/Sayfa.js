@@ -27,11 +27,11 @@ function belgeSayfasi(baytlar) {
   const duzen = kacir(JSON.stringify({ en: b.en, boy: b.boy, sol: b.sol, sag: b.sag, ust: b.ust, alt: b.alt }));
   return cerceve(`<div id="cubuk"><span id="sayfa"></span>
 <button id="kucult" title="Uzaklaştır" aria-label="Uzaklaştır">−</button><button id="oran" title="Gerçek boyuta dön">%100</button><button id="buyut" title="Yakınlaştır" aria-label="Yakınlaştır">+</button>
-<button id="sigdir">Genişliğe sığdır</button><span class="bosluk"></span>
+<button id="sigdir">Genişliğe sığdır</button>
 ${imzaVar ? '<span class="bilgi" title="İmzanın geçerliliği bu eklentiyle denetlenmez.">E-imza dosyası var</span>' : ''}
 ${b.dogrulamaKodu ? `<span class="bilgi">Doğrulama kodu: ${kacir(b.dogrulamaKodu)}</span>` : ''}</div>
 ${ekSablonu('ustBilgi', b.ustBilgi)}${ekSablonu('altBilgi', b.altBilgi)}
-<div id="masa"><div id="belge" data-duzen="${duzen}" style="width:${b.en}pt;min-height:${b.boy}pt"><div id="govde" style="top:${b.ust}pt;margin-left:${b.sol}pt;margin-right:${b.sag}pt">${b.govde}</div></div></div>`, true);
+<div id="masa"><div id="alan"><div id="belge" data-duzen="${duzen}" style="width:${b.en}pt;min-height:${b.boy}pt"><div id="govde" style="top:${b.ust}pt;margin-left:${b.sol}pt;margin-right:${b.sag}pt">${b.govde}</div></div></div></div>`, true);
 }
 
 const hataSayfasi = (ileti) => cerceve(`<div id="hata"><h2>Belge açılamadı</h2><p>${kacir(ileti)}</p><p>Dosya eksik inmiş veya bozulmuş olabilir. Belgeyi UYAP'tan yeniden indirip deneyin.</p></div>`, false);

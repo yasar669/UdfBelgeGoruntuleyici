@@ -6,6 +6,7 @@ const { udfAc } = require('../Kaynak/UdfArsivi.js');
 const { xmlOku } = require('../Kaynak/XmlOkuyucu.js');
 const { belgeCiz } = require('../Kaynak/UdfCizici.js');
 const { belgeSayfasi, hataSayfasi } = require('../Kaynak/Sayfa.js');
+const { klasorlereAyir } = require('../Kaynak/BelgeListesi.js');
 
 function zipYap(dosyalar) {
   const govde = [];
@@ -89,4 +90,14 @@ test('imza tablosu etiketlerinden arındırılır', () => {
   const html = belgeCiz(xml).govde;
   assert.match(html, /class="imza"/);
   assert.ok(!/script|onclick/.test(html));
+});
+
+test('belgeler klasörlerine göre ayrılır ve sıralanır', () => {
+  const k = klasorlereAyir(['B/Dosya10/2.udf', 'B/Dosya9/b.udf', 'kok.udf', 'B/Dosya9/a.udf'].map((yol) => ({ yol })));
+  assert.deepEqual(k.map((x) => [x.ad, x.ustKlasor, x.belgeler.map((b) => b.yol)]), [
+    ['.', '', ['kok.udf']],
+    ['Dosya9', 'B', ['B/Dosya9/a.udf', 'B/Dosya9/b.udf']],
+    ['Dosya10', 'B', ['B/Dosya10/2.udf']]
+  ]);
+  assert.deepEqual(klasorlereAyir([]), []);
 });

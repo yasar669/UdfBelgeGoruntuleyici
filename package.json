@@ -2,7 +2,7 @@
   "name": "udf-belge-goruntuleyici",
   "displayName": "UDF Belge Görüntüleyici",
   "description": "UYAP'tan indirilen .udf belgelerini VS Code içinde sayfa düzeniyle açar ve dosya listesinde UDF simgesiyle gösterir. Resmî bir UYAP ürünü değildir.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "yasar669",
   "license": "MIT",
   "icon": "Medya/Simge.png",
@@ -26,6 +26,16 @@
         "extensions": [".udf"],
         "icon": { "light": "./Medya/UdfBelgesi.png", "dark": "./Medya/UdfBelgesi.png" }
       }
+    ],
+    "viewsContainers": {
+      "activitybar": [{ "id": "udfBelge", "title": "UDF Belgeleri", "icon": "./Medya/SolSerit.svg" }]
+    },
+    "views": {
+      "udfBelge": [{ "id": "udfBelge.liste", "name": "Belgeler", "icon": "./Medya/SolSerit.svg" }]
+    },
+    "viewsWelcome": [
+      { "view": "udfBelge.liste", "contents": "Bu klasörde UDF belgesi bulunamadı.", "when": "workspaceFolderCount != 0" },
+      { "view": "udfBelge.liste", "contents": "UDF belgelerini listelemek için bir klasör açın.\n[Klasör Aç](command:vscode.openFolder)", "when": "workspaceFolderCount == 0" }
     ],
     "customEditors": [
       {

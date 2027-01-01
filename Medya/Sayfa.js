@@ -162,17 +162,54 @@
     }
   }
 
+  const kok = document.documentElement;
+  const cubuk = $('cubuk');
+  const kayit = api?.getState();
   let oran = 1;
-  function yakinlastir(yeni) {
-    const masa = document.scrollingElement;
-    const yer = masa.scrollTop / (masa.scrollHeight || 1);
-    oran = Math.min(4, Math.max(0.3, yeni));
-    belge.style.zoom = oran;
+  let elleAyarli = kayit?.elle === true;
+
+  // (x, y) noktasındaki yazı, oran değişince ekranda aynı yerde kalır.
+  function oranla(yeni, x = kok.clientWidth / 2, y = cubuk.getBoundingClientRect().bottom) {
+    const k = belge.getBoundingClientRect();
+    x = Math.min(k.right, Math.max(k.left, x));
+    y = Math.min(k.bottom, Math.max(k.top, y));
+    const artis = Math.min(4, Math.max(0.3, yeni)) / oran;
+    oran *= artis;
+    belge.style.transform = `scale(${oran})`;
+    $('alan').style.width = `${d.en * PT * oran}px`;
+    $('alan').style.height = `${belge.offsetHeight * oran}px`;
+    const s = belge.getBoundingClientRect();
+    scrollBy(s.left + (x - k.left) * artis - x, s.top + (y - k.top) * artis - y);
     $('oran').textContent = `%${Math.round(oran * 100)}`;
-    masa.scrollTop = yer * masa.scrollHeight;
-    api?.setState({ oran });
+    api?.setState({ oran, elle: elleAyarli });
   }
-  const sigdir = () => yakinlastir((document.documentElement.clientWidth - 32) / (d.en * PT));
+  const yakinlastir = (yeni, x, y) => { elleAyarli = true; oranla(yeni, x, y); };
+  const sigdir = () => { elleAyarli = false; oranla((kok.clientWidth - 32) / (d.en * PT)); };
+  function pencereDegisti() {
+    if (!kok.clientWidth) return;
+    cubuk.style.width = `${kok.clientWidth}px`;
+    if (!elleAyarli) sigdir();
+  }
+
+  // İki parmakla yakınlaştırma, tarayıcıda Ctrl basılı tekerlek olayı olarak gelir.
+  function parmaklaYakinlastirmayiDinle() {
+    let birikim = 0;
+    let nokta;
+    addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      if (!nokta) {
+        requestAnimationFrame(() => {
+          const [x, y] = nokta;
+          nokta = undefined;
+          yakinlastir(oran * Math.exp(-birikim / 100), x, y);
+          birikim = 0;
+        });
+      }
+      birikim += Math.min(15, Math.max(-15, e.deltaY * (e.deltaMode ? 16 : 1)));
+      nokta = [e.clientX, e.clientY];
+    }, { passive: false });
+  }
 
   async function hazirla() {
     await document.fonts.ready;
@@ -198,7 +235,10 @@
       else return;
       e.preventDefault();
     });
-    yakinlastir(api?.getState()?.oran ?? 1);
+    addEventListener('resize', pencereDegisti);
+    parmaklaYakinlastirmayiDinle();
+    pencereDegisti();
+    if (elleAyarli) yakinlastir(kayit.oran);
     sayac();
     document.body.dataset.hazir = String(adet);
   }

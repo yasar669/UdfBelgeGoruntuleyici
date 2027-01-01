@@ -1,13 +1,16 @@
-html, body { margin: 0; padding: 0; height: 100%; }
+html { overflow-y: scroll; }
+html, body { margin: 0; padding: 0; }
+/* Çubuk, belge ekrandan geniş olduğunda da yerinde kalsın diye gövde belge kadar genişler. */
+body:has(#masa) { width: max-content; min-width: 100%; }
 body { background: var(--vscode-editor-background, #3c3c3c); color: var(--vscode-foreground, #ddd); font-family: var(--vscode-font-family, sans-serif); font-size: 13px; }
-#cubuk { position: sticky; top: 0; left: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 12px; background: var(--vscode-editorWidget-background, #252526); border-bottom: 1px solid var(--vscode-editorWidget-border, #454545); }
-#cubuk .bosluk { flex: 1; }
-#cubuk .bilgi { opacity: .85; }
+#cubuk { box-sizing: border-box; position: sticky; top: 0; left: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 12px; background: var(--vscode-editorWidget-background, #252526); border-bottom: 1px solid var(--vscode-editorWidget-border, #454545); }
+#cubuk .bilgi { margin-left: 12px; opacity: .85; }
 button { font: inherit; color: var(--vscode-button-secondaryForeground, #fff); background: var(--vscode-button-secondaryBackground, #3a3d41); border: 0; border-radius: 3px; padding: 3px 9px; cursor: pointer; }
 button:hover { background: var(--vscode-button-secondaryHoverBackground, #45494e); }
 button:focus-visible { outline: 1px solid var(--vscode-focusBorder, #007fd4); }
 #masa { padding: 16px; width: max-content; min-width: 100%; box-sizing: border-box; }
-#belge { position: relative; margin: 0 auto; color: #000; }
+#alan { margin: 0 auto; }
+#belge { position: relative; color: #000; transform-origin: 0 0; }
 .kagit { position: absolute; left: 0; right: 0; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
 #govde, .ek { position: absolute; box-sizing: border-box; }
 #govde { position: relative; }

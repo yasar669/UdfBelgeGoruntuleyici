@@ -11,10 +11,19 @@ Bu eklenti bağımsız bir çalışmadır. Adalet Bakanlığı veya UYAP ile bir
 - Tabloları, belgeye gömülü resimleri, üst ve alt bilgiyi, sayfa numarasını gösterir.
 - Belgede e-imza dosyası bulunup bulunmadığını ve varsa UYAP doğrulama kodunu yazar.
 - Yakınlaştırma, genişliğe sığdırma ve belge içinde arama sağlar.
+- Sol şeritteki **UDF Belgeleri** panelinde, açık klasördeki bütün UDF belgelerini klasörlerine göre listeler.
 
 ## Kullanım
 
-Dosya listesinden bir `.udf` belgesine tıklamanız yeterlidir. Yakınlaştırmak için `Cmd` veya `Ctrl` ile `+`, `-` ve `0` tuşlarını kullanabilirsiniz.
+Dosya listesinden bir `.udf` belgesine tıklamanız yeterlidir. Belge, pencerenin genişliğine sığdırılmış olarak açılır.
+
+Yakınlaştırmak veya uzaklaştırmak için:
+
+- Dokunmatik yüzeyde iki parmağınızı açıp kapatın.
+- Farede `Cmd` veya `Ctrl` tuşunu basılı tutup tekerleği çevirin.
+- `Cmd` veya `Ctrl` ile `+`, `-` ve `0` tuşlarını kullanın.
+
+Yeniden sığdırmak için üstteki **Genişliğe sığdır** düğmesine basın.
 
 ## Gizlilik
 
